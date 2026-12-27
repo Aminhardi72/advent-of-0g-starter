@@ -1,0 +1,22 @@
+name: Door IV ask
+on:
+  workflow_dispatch:
+    inputs:
+      question:
+        description: Question
+        required: true
+        type: string
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - name: Ask 0GM-2.0 fresh
+        env:
+          ZG_API_KEY: ${{ secrets.ZG_API_KEY }}
+          QUESTION: ${{ inputs.question }}
+        run: npm run ask -- "$QUESTION"

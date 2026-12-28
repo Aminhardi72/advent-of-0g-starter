@@ -1,0 +1,25 @@
+name: Door V Workbench
+on:
+  workflow_dispatch:
+jobs:
+  workbench:
+    runs-on: ubuntu-latest
+    env:
+      ZG_API_KEY: ${{ secrets.ZG_API_KEY }}
+      ZGM_MEMORY_KEY: ${{ secrets.ZG_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install 0gm-memory
+        run: pip install 0gm-memory && 0gm-memory status
+      - name: Save past session transcript
+        run: 0gm-memory save door5-session.jsonl && 0gm-memory status
+      - name: Ask about an old decision
+        run: 0gm-memory ask "why did we choose a public GitHub repo proof instead of an X post?"
+      - name: Campaign-header call today
+        run: npm install && npm run ask -- "What did I save today?"

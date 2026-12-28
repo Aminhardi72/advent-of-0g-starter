@@ -1,0 +1,4 @@
+{"role":"user","content":"2026-12-24 Door I decision: use the public GitHub fork Aminhardi72/advent-of-0g-starter as proof instead of an X post, because the door form accepts a public gist or repo."}
+{"role":"assistant","content":"Agreed. Keep proof files in the fork, never commit an API key, and keep the X-0G-Source-Id advent-of-0g campaign header on every 0GM-2.0 call so usage stamps the door."}
+{"role":"user","content":"2026-12-27 Door IV decision: run npm run ask from GitHub Actions with the existing pc.0g.ai credit and the ZG_API_KEY repository secret; do not deposit or top up."}
+{"role":"assistant","content":"That worked and Door IV was stamped. For Door V on 2026-12-28, install 0gm-memory, save this session transcript, then ask why we chose a public GitHub repo proof instead of X."}

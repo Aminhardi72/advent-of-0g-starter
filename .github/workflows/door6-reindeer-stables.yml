@@ -1,0 +1,17 @@
+name: Door VI - Reindeer Stables (tool)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tool:
+    runs-on: ubuntu-latest
+    env:
+      ZG_API_KEY: ${{ secrets.ZG_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npm run tool -- "Add a winter scarf for Budi to his gift list"

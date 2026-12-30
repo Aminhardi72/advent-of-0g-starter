@@ -1,0 +1,16 @@
+name: Door VII sleigh launch
+on:
+  workflow_dispatch:
+jobs:
+  ask:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: Ask the Door IV question again (Door VII, 30 Dec)
+        env:
+          ZG_API_KEY: ${{ secrets.ZG_API_KEY }}
+        run: npm run ask -- "What was my Christmas wish? Quote the date it was saved."
